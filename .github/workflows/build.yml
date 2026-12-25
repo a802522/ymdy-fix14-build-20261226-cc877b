@@ -7,7 +7,11 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4.2.2
         with:
@@ -62,6 +66,6 @@ jobs:
       - name: Upload dylib
         uses: actions/upload-artifact@v4.6.0
         with:
-          name: ymdy-dylib
+          name: ymdy-dylib-${{ matrix.os }}
           path: out/ymdy.dylib
           if-no-files-found: error
