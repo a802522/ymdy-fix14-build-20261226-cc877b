@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, macos-15, macos-14]
+        os: [macos-latest, macos-26]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4.2.2
@@ -78,11 +78,11 @@ jobs:
         run: unzip -q source.zip
       - name: Prepare Theos
         uses: Randomblock1/theos-action@v1
-      - name: Add iPhoneOS 26.5 SDK
+      - name: Add iPhoneOS 26.0 SDK
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/xybp888/iOS-SDKs.git /tmp/ios-sdks
-          cd /tmp/ios-sdks && git sparse-checkout set iPhoneOS26.5.sdk
-          cp -R /tmp/ios-sdks/iPhoneOS26.5.sdk "$THEOS/sdks/"
+          cd /tmp/ios-sdks && git sparse-checkout set iPhoneOS26.0.sdk
+          cp -R /tmp/ios-sdks/iPhoneOS26.0.sdk "$THEOS/sdks/"
           ls "$THEOS/sdks/"
       - name: Build rootless package
         working-directory: ymdy
