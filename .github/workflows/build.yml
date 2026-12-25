@@ -69,3 +69,35 @@ jobs:
           name: ymdy-dylib-${{ matrix.os }}
           path: out/ymdy.dylib
           if-no-files-found: error
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4.2.2
+      - name: Unpack source
+        run: unzip -q source.zip
+      - name: Prepare Theos
+        uses: Randomblock1/theos-action@v1
+      - name: Build rootless package
+        working-directory: ymdy
+        run: |
+          echo "THEOS=$THEOS"
+          rm -rf packages
+          make package THEOS_PACKAGE_SCHEME=rootless FINALPACKAGE=1 -j$(nproc)
+          ls -lh packages/
+      - name: Extract dylib
+        run: |
+          set -e
+          DEB=$(ls ymdy/packages/*.deb | head -n 1)
+          mkdir -p out extract
+          dpkg-deb -x "$DEB" extract
+          DYLIB=$(find extract -name 'ymdy.dylib' | head -n 1)
+          cp "$DYLIB" out/ymdy.dylib
+          file out/ymdy.dylib
+          md5sum out/ymdy.dylib
+      - name: Upload dylib
+        uses: actions/upload-artifact@v4.6.0
+        with:
+          name: ymdy-dylib-linux
+          path: out/ymdy.dylib
+          if-no-files-found: error
