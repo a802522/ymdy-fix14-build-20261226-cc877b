@@ -78,6 +78,12 @@ jobs:
         run: unzip -q source.zip
       - name: Prepare Theos
         uses: Randomblock1/theos-action@v1
+      - name: Add iPhoneOS 26.5 SDK
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/xybp888/iOS-SDKs.git /tmp/ios-sdks
+          cd /tmp/ios-sdks && git sparse-checkout set iPhoneOS26.5.sdk
+          cp -R /tmp/ios-sdks/iPhoneOS26.5.sdk "$THEOS/sdks/"
+          ls "$THEOS/sdks/"
       - name: Build rootless package
         working-directory: ymdy
         run: |
