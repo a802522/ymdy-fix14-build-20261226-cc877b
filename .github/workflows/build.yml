@@ -19,8 +19,13 @@ jobs:
 
       - name: Unpack source
         run: |
+          set -e
           unzip -q source.zip
-          ls ymdy/Makefile ymdy/control
+          SRC=$(dirname "$(find . -name MobileCompiler.json -not -path './theos/*' | head -n 1)")
+          echo "src dir: $SRC"
+          test -f "$SRC/Makefile"
+          if [ "$SRC" != "./ymdy" ]; then rm -rf ymdy; mv "$SRC" ymdy; fi
+          ls ymdy/Makefile ymdy/control ymdy/MobileCompiler.json
 
       - name: Check cache
         run: |
